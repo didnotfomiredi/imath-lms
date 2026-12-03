@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import useApp from '../hooks/useApp.js'
 
 const LANGS = ['ru', 'uz', 'en']
-const LINKS = ['learn', 'results', 'teachers', 'branches', 'faq']
+const LINKS = ['learn', 'teachers', 'branches', 'faq']
 
 export default function Navbar() {
   const { t, theme, setTheme, lang, setLang } = useApp()
