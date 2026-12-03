@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import useApp from '../hooks/useApp.js'
+import { createRequest } from '../api/requestsApi.js'
 
 const EMPTY = { name: '', surname: '', grade: '', age: '', phone: '' }
 
@@ -9,10 +10,11 @@ export default function ConsultForm({ branch, onBranch }) {
   const [form, setForm] = useState(EMPTY)
   const [error, setError] = useState('')
   const [done, setDone] = useState('')
+  const [busy, setBusy] = useState(false)
 
   const change = (field) => (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }))
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
     setDone('')
     const age = Number(form.age)
@@ -29,10 +31,19 @@ export default function ConsultForm({ branch, onBranch }) {
       return
     }
     setError('')
-    // Позже здесь будет запрос к серверу: axios.post('/api/requests', { ...form, branch })
-    setDone(s.ok.replace('{branch}', t.branches.items[Number(branch)].n))
-    setForm(EMPTY)
-    onBranch('')
+    setBusy(true)
+    const branchName = t.branches.items[Number(branch)].n
+    try {
+      // Заявка уходит на сервер (POST /api/requests) и появляется у админа в «Заявках».
+      await createRequest({ ...form, branch: branchName })
+      setDone(s.ok.replace('{branch}', branchName))
+      setForm(EMPTY)
+      onBranch('')
+    } catch {
+      setError(s.errSend)
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -71,7 +82,7 @@ export default function ConsultForm({ branch, onBranch }) {
           ))}
         </select>
       </label>
-      <button className="btn main wide" type="submit">{s.submit}</button>
+      <button className="btn main wide" type="submit" disabled={busy}>{s.submit}</button>
       <div className="err" role="alert">{error}</div>
       <div className="sent" role="status">{done}</div>
     </form>

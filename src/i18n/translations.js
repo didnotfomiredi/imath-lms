@@ -64,6 +64,7 @@ export const translations = {
       errFill: 'Заполните имя, фамилию, класс и филиал',
       errAge: 'Укажите возраст от 5 до 19',
       errPhone: 'Проверьте номер телефона',
+      errSend: 'Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.',
       ok: 'Заявка принята. Администратор филиала «{branch}» свяжется с вами (макет, данные никуда не отправляются).',
     },
     teachers: {
@@ -165,6 +166,7 @@ export const translations = {
       errFill: 'Ism, familiya, sinf va filialni to‘ldiring',
       errAge: 'Yoshni 5 dan 19 gacha ko‘rsating',
       errPhone: 'Telefon raqamini tekshiring',
+      errSend: 'Arizani yuborib bo‘lmadi. Aloqani tekshirib, qayta urinib ko‘ring.',
       ok: 'Ariza qabul qilindi. «{branch}» filiali administratori siz bilan bog‘lanadi (maket, ma’lumotlar hech qayerga yuborilmaydi).',
     },
     teachers: {
@@ -266,6 +268,7 @@ export const translations = {
       errFill: 'Fill in first name, last name, grade and branch',
       errAge: 'Enter an age from 5 to 19',
       errPhone: 'Check the phone number',
+      errSend: 'Could not send the request. Check your connection and try again.',
       ok: 'Request received. The “{branch}” branch administrator will contact you (mockup, nothing is sent anywhere).',
     },
     teachers: {
